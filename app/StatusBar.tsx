@@ -10,7 +10,7 @@ export function StatusBar({ puzzle, par }: { puzzle: Puzzle; par: number }) {
       <dt>Pushes</dt>
       <dd>{puzzle.pushes}</dd>
       <dt>Par</dt>
-      <dd>{par}moves</dd>
+      <dd>{par} moves</dd>
     </dl>
   );
 }
