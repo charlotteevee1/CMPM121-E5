@@ -1,4 +1,4 @@
-import { assertEquals } from "@std/assert";
+import { assertEquals, assertStrictEquals } from "@std/assert";
 import { Session } from "./session.ts";
 import { LEVELS } from "./levels.ts";
 import { isSolved } from "./puzzle.ts";
@@ -43,4 +43,20 @@ Deno.test("every level's par route solves it", () => {
 
 Deno.test("the replay line", () => {
   assertEquals(replayAll(), "[replay] solved=5/5 moves=96 pushes=32");
+});
+
+Deno.test("undo brings back the very puzzle from before the last more", () => {
+  const session = new Session();
+  session.dispatch({ kind: "move", direction: "right" });
+  const before = session.getState().puzzle;
+  session.dispatch({ kind: "move", direction: "right" });
+  session.dispatch({ kind: "undo" });
+  assertStrictEquals(session.getState().puzzle, before);
+});
+
+Deno.test("undo does not make changes if there is nothing to undo", () => {
+  const session = new Session();
+  const before = session.getState().puzzle;
+  session.dispatch({ kind: "undo" });
+  assertStrictEquals(session.getState().puzzle, before);
 });
